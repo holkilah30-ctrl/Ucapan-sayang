@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>best part • 23.10.25 • kamu</title>
+    <style>
+        /* ALL STYLES - SAME AS BEFORE */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background: #ffeff5; color: #4a2e3a; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; position: relative; }
+        .pink-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, #ffe4ec, #ffd9e6, #ffc0cb); background-size: 400% 400%; animation: gradientFlow 12s ease infinite; z-index: -2; }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .glitter { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="20" r="1.5" fill="white" opacity="0.6"/><circle cx="80" cy="40" r="1" fill="white" opacity="0.4"/><circle cx="30" cy="85" r="2" fill="white" opacity="0.5"/><circle cx="70" cy="15" r="1" fill="white" opacity="0.7"/><circle cx="90" cy="75" r="1.2" fill="white" opacity="0.4"/><circle cx="45" cy="45" r="1.8" fill="%23ff9eb5" opacity="0.3"/><circle cx="15" cy="65" r="1.2" fill="%23ff9eb5" opacity="0.3"/></svg>'); background-size: 200px 200px; opacity: 0.4; z-index: -1; pointer-events: none; animation: sparkle 8s infinite alternate; }
+        @keyframes sparkle { 0% { opacity: 0.3; } 100% { opacity: 0.6; } }
+        .floating-heart { position: fixed; font-size: 20px; opacity: 0.5; pointer-events: none; z-index: -1; animation: floatHeart 10s infinite ease-in-out; color: #ff8da1; }
+        @keyframes floatHeart { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(10deg); } }
+        .container { max-width: 680px; width: 100%; margin: 20px auto; position: relative; z-index: 10; }
+        .card { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(15px); border: 2px solid rgba(255, 200, 210, 0.5); border-radius: 40px; padding: 44px 36px; box-shadow: 0 20px 50px rgba(255, 140, 170, 0.25); transition: all 0.4s ease; }
+        .card:hover { box-shadow: 0 30px 60px rgba(255, 110, 140, 0.35); border-color: rgba(255, 160, 180, 0.8); transform: translateY(-5px); }
+        .valentine-badge { display: inline-block; background: #ffb6c1; border: 2px solid white; padding: 10px 24px; border-radius: 60px; font-size: 15px; letter-spacing: 2px; color: white; margin-bottom: 24px; text-transform: uppercase; font-weight: 600; box-shadow: 0 5px 15px rgba(255, 105, 135, 0.3); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        h1 { font-size: 48px; font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.01em; color: #88304e; text-shadow: 2px 2px 10px rgba(255, 200, 220, 0.5); }
+        .subhead { font-size: 18px; color: #a75d6e; margin-bottom: 40px; font-weight: 400; border-bottom: 2px dashed #ffb6c1; padding-bottom: 28px; }
+        .music-section { background: white; border-radius: 80px; padding: 12px 24px; margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between; border: 2px solid #ffb6c1; box-shadow: 0 8px 0 #e68a9e; transition: all 0.2s ease; }
+        .music-section:active { transform: translateY(4px); box-shadow: 0 4px 0 #e68a9e; }
+        .music-info { display: flex; align-items: center; gap: 14px; }
+        .music-icon { width: 48px; height: 48px; background: #ffb6c1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; border: 2px solid white; box-shadow: 0 4px 0 #e68a9e; }
+        .music-details { display: flex; flex-direction: column; }
+        .music-label { font-size: 12px; color: #b86b77; letter-spacing: 1px; font-weight: 600; }
+        .music-title { font-size: 18px; font-weight: 700; color: #88304e; margin-top: 2px; }
+        .music-controls { display: flex; align-items: center; gap: 12px; }
+        .play-btn { width: 50px; height: 50px; background: #ff8da1; border: 3px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 5px 0 #c46a7a; }
+        .play-btn:hover { transform: scale(1.1); background: #ff7088; }
+        .play-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 #c46a7a; }
+        .volume-btn { width: 36px; height: 36px; background: #ffe1e6; border: 2px solid #ff8da1; border-radius: 50%; color: #88304e; font-size: 16px; cursor: pointer; transition: all 0.2s ease; }
+        .volume-btn:hover { background: #ffb6c1; color: white; }
+        .letter { background: white; border-radius: 30px; padding: 32px; margin-bottom: 36px; border: 2px solid #ffc0cb; box-shadow: 0 10px 0 #e68a9e, inset 0 0 30px rgba(255, 220, 240, 0.3); position: relative; }
+        .letter::before { content: "💌"; position: absolute; top: -15px; left: -15px; font-size: 40px; transform: rotate(-15deg); }
+        .letter p { margin-bottom: 20px; line-height: 1.8; color: #663f4a; font-size: 16px; }
+        .letter strong { color: #d45c6b; background: #ffe9f0; padding: 2px 6px; border-radius: 12px; }
+        .date-badge { background: #ffe9f0; border: 3px solid #ff8da1; border-radius: 60px; padding: 16px 24px; margin: 24px 0 16px; text-align: center; font-size: 20px; font-weight: 700; color: #882d4e; box-shadow: 0 8px 0 #e68a9e; animation: glow 2s infinite alternate; }
+        @keyframes glow { from { box-shadow: 0 8px 0 #e68a9e, 0 0 10px #ffb6c1; } to { box-shadow: 0 8px 0 #e68a9e, 0 0 20px #ff8da1; } }
+        .campus-story { background: #fff0f5; border-left: 8px solid #ff9eb5; border-radius: 20px 20px 20px 20px; padding: 28px; margin: 36px 0 32px; box-shadow: 0 8px 0 #e68a9e; }
+        .campus-story h4 { color: #a5485a; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-size: 18px; }
+        .destination-block { background: #ffe9f0; border-radius: 30px; padding: 32px; margin: 36px 0 28px; border: 3px dashed #ff8da1; box-shadow: 0 12px 0 #e68a9e; }
+        .destination-title { font-size: 16px; text-transform: uppercase; letter-spacing: 4px; color: #b04e5f; margin-bottom: 28px; font-weight: 700; text-shadow: 1px 1px 0 white; }
+        .place-list { display: flex; flex-direction: column; gap: 24px; margin-bottom: 16px; }
+        .place-item { display: flex; align-items: flex-start; gap: 18px; font-size: 17px; color: #5e3a44; padding: 12px 16px; background: white; border-radius: 20px; border: 2px solid #ffc0cb; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 6px 0 #e68a9e; }
+        .place-item:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 10px 0 #e68a9e, 0 0 20px #ffb6c1; border-color: #ff8da1; }
+        .place-item:active { transform: translateY(4px); box-shadow: 0 2px 0 #e68a9e; }
+        .place-item span { font-size: 32px; min-width: 48px; text-align: center; filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.1)); }
+        .place-name { font-weight: 700; color: #a5485a; margin-bottom: 4px; font-size: 18px; }
+        .place-note { font-size: 14px; color: #b86b77; font-style: italic; }
+        .apology-note { margin-top: 32px; padding: 24px; background: #ffe2e8; border-radius: 60px 20px 60px 20px; color: #9e4a5a; border: 3px solid white; font-size: 16px; text-align: center; font-weight: 600; box-shadow: 0 6px 0 #e68a9e; }
+        .promise-box { background: #fff0f9; border: 4px solid #ffb6c1; border-radius: 40px 20px 40px 20px; padding: 32px; margin: 36px 0 32px; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 12px 0 #e68a9e; }
+        .promise-box:hover { transform: translateY(-6px); box-shadow: 0 18px 0 #e68a9e, 0 0 30px #ffb6c1; border-color: #ff8da1; }
+        .promise-emoji { font-size: 48px; margin-bottom: 16px; animation: wobble 3s infinite; }
+        @keyframes wobble { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(10deg); } 75% { transform: rotate(-5deg); } }
+        .promise-text { font-size: 26px; font-weight: 800; margin-bottom: 12px; color: #882d4e; text-shadow: 2px 2px 0 #ffe0e8; }
+        .promise-date { font-size: 20px; color: #c45a6a; font-weight: 600; margin-top: 12px; background: white; display: inline-block; padding: 8px 24px; border-radius: 60px; border: 2px solid #ff8da1; box-shadow: 0 4px 0 #e68a9e; }
+        .reveal-gift { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.7s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.5s ease; background: white; border-radius: 24px; margin-top: 0; padding: 0 24px; border-left: 6px solid #ff9eb5; }
+        .reveal-gift.show { max-height: 300px; opacity: 1; padding: 24px; margin-top: 28px; box-shadow: inset 0 0 20px #ffe0e8; }
+        .special-message { background: linear-gradient(145deg, #fff5f7, #ffe9f0); border-radius: 30px; padding: 36px; margin: 40px 0; border: 4px solid white; box-shadow: 0 15px 0 #e68a9e, inset 0 0 30px rgba(255, 180, 200, 0.3); position: relative; animation: messageGlow 3s infinite alternate; }
+        @keyframes messageGlow { from { box-shadow: 0 15px 0 #e68a9e, 0 0 20px #ffb6c1; } to { box-shadow: 0 15px 0 #e68a9e, 0 0 40px #ff8da1; } }
+        .message-date { font-size: 28px; font-weight: 800; color: #882d4e; margin-bottom: 20px; display: inline-block; background: white; padding: 8px 24px; border-radius: 60px; border: 3px solid #ff8da1; box-shadow: 0 6px 0 #e68a9e; }
+        .message-text { font-size: 18px; line-height: 1.9; color: #5e3a44; margin-bottom: 24px; }
+        .message-text span { background: #ffe0e8; color: #c45a6a; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+        .message-quote { font-size: 24px; font-weight: 700; color: #a5485a; text-align: center; margin: 24px 0; font-style: italic; }
+        .message-signature { font-size: 20px; color: #b04e5f; text-align: right; margin-top: 24px; border-top: 2px dashed #ffb6c1; padding-top: 24px; }
+        .countdown-wrapper { margin: 40px 0 20px; background: #ffecf0; padding: 24px; border-radius: 30px; border: 2px solid #ffb6c1; }
+        .countdown-label { display: flex; justify-content: space-between; color: #a75d6e; font-size: 15px; margin-bottom: 15px; font-weight: 600; }
+        .bar { width: 100%; height: 16px; background: #ffe0e8; border-radius: 20px; border: 2px solid white; overflow: hidden; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
+        .bar-fill { height: 16px; width: 0%; background: linear-gradient(90deg, #ff9eb5, #ff7088, #ff9eb5); background-size: 200% 100%; border-radius: 20px; transition: width 1s cubic-bezier(0.34, 1.2, 0.64, 1); animation: gradientShift 3s infinite; box-shadow: 0 0 10px #ff8da1; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .btn-gift { background: #ff8da1; border: 4px solid white; color: white; padding: 18px 36px; border-radius: 60px; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.2s ease; margin-top: 24px; width: 100%; justify-content: center; letter-spacing: 2px; box-shadow: 0 10px 0 #c46a7a; text-shadow: 1px 1px 0 rgba(0,0,0,0.1); }
+        .btn-gift:hover { transform: translateY(-4px); box-shadow: 0 14px 0 #c46a7a; background: #ff7088; }
+        .btn-gift:active { transform: translateY(6px); box-shadow: 0 4px 0 #c46a7a; }
+        #valentineGift { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.8s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.6s ease; margin-top: 0; }
+        #valentineGift.show { max-height: 800px; opacity: 1; margin-top: 28px; }
+        .gift-card { background: white; border-radius: 40px 20px 40px 20px; padding: 36px; border: 6px solid #ffb6c1; box-shadow: 0 15px 0 #e68a9e, inset 0 0 40px #ffe9f0; animation: popIn 0.5s ease; }
+        @keyframes popIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .gift-card h3 { color: #882d4e; font-size: 26px; margin-bottom: 20px; font-weight: 800; text-shadow: 2px 2px 0 #ffe0e8; }
+        .footer { margin-top: 52px; padding-top: 28px; border-top: 3px dashed #ffb6c1; text-align: center; color: #b86b77; font-size: 15px; font-weight: 600; }
+        .heart-rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; overflow: hidden; }
+        .heart-drop { position: absolute; font-size: 24px; animation: heartFall 6s linear infinite; color: rgba(255, 120, 140, 0.6); }
+        @keyframes heartFall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+        .ripple-effect { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 200, 220, 0.7); transform: translate(-50%, -50%); animation: ripplePink 0.9s ease-out forwards; pointer-events: none; z-index: 9999; }
+        @keyframes ripplePink { 0% { width: 0; height: 0; opacity: 0.8; } 100% { width: 200px; height: 200px; opacity: 0; } }
+        #floatingHearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        @media (max-width: 550px) { .card { padding: 32px 24px; } h1 { font-size: 36px; } .music-section { flex-direction: column; align-items: flex-start; gap: 16px; } .music-controls { width: 100%; justify-content: flex-end; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+    <div class="pink-bg"></div>
+    <div class="glitter"></div>
+    <div class="heart-rain" id="heartRain"></div>
+    <div id="floatingHearts"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="valentine-badge">💘 14 FEBRUARI 2026 💘</div>
+            <h1>best part-ku <br><span style="background: #ffb6c1; color: white; padding: 0 12px; border-radius: 60px;">adalah kamu</span></h1>
+            <div class="subhead">selamat hari valentine, cintaku. — untuk kamu yang selalu jadi best part dari hariku.</div>
+
+            <!-- MUSIC PLAYER -->
+            <div class="music-section">
+                <div class="music-info">
+                    <div class="music-icon">🎵</div>
+                    <div class="music-details">
+                        <span class="music-label">🎀 LAGU UNTUK KAMU</span>
+                        <span class="music-title" id="songTitle">Best Part - Daniel Caesar ft. H.E.R.</span>
+                    </div>
+                </div>
+                <div class="music-controls">
+                    <button class="play-btn" id="playButton" onclick="togglePlay()">▶</button>
+                    <button class="volume-btn" onclick="toggleMute()">🔈</button>
+                </div>
+            </div>
+
+            <!-- AUDIO - YOUTUBE LINK (MOST STABLE) -->
+            <audio id="bgMusic" loop style="display: none;"></audio>
+            
+            <!-- SURAT -->
+            <div class="letter">
+                <p>Sayanggg, <strong>maafin aku yaa...</strong> Bukan cuma soal hari ini, tapi soal janji-janji kecil yang belum sempat aku tepatin. 💦</p>
+                <p>Kamu pernah cerita, ada beberapa tempat yang pengen banget kita kunjungi berdua. <strong>Aku dengar, aku catat, dan sampai hari ini masih aku simpen baik-baik.</strong> Bukan karena aku lupa — aku cuma belum bisa ngatur waktu. Maaf, ya.</p>
+                <p style="margin-bottom: 0;">Tapi sekarang beda! <strong>Empat tempat ini, aku tulis di sini, biar kamu pegang janjinya!</strong> 💖</p>
+            </div>
+
+            <!-- 4 TEMPAT -->
+            <div class="destination-block">
+                <div class="destination-title">📍 4 TEMPAT YANG AKU JANJIIN</div>
+                <div class="place-list">
+                    <div class="place-item" onclick="createRippleFromElement(event)"><span>📸</span><div class="place-detail"><div class="place-name">Photobooth berdua!</div><div class="place-note">— nanti jadi foto pertama kita yang dibingkai 🖼️</div></div></div>
+                    <div class="place-item" onclick="createRippleFromElement(event)"><span>🍢</span><div class="place-detail"><div class="place-name">Hunting jajanan di Blok M</div><div class="place-note">— kamu yang pilih, aku yang traktir! 🤤</div></div></div>
+                    <div class="place-item" onclick="createRippleFromElement(event)"><span>☕</span><div class="place-detail"><div class="place-name">Cafe favorit kamu</div><div class="place-note">— yang lampunya kuning & cocok buat ngobrol lama 🕯️</div></div></div>
+                    <div class="place-item" onclick="createRippleFromElement(event)"><span>🏛️</span><div class="place-detail"><div class="place-name">Museum date di Istana Bogor</div><div class="place-note">— yang dari dulu aku janjiin. SEKARANG AKU TEPATIN! 🎟️</div></div></div>
+                </div>
+                <div class="apology-note">💝 4 tempat. 1 janji. DAN AKU GAK AKAN MUNDUR LAGI! 💝</div>
+            </div>
+
+            <!-- CAMPUS -->
+            <div class="campus-story">
+                <h4>🎓 dari kampus yang sama, jam yang sama</h4>
+                <p style="color: #6a4a54; line-height: 1.8; font-weight: 500;">Kita <strong>nggak pernah ketemu malem-malem</strong> 🥺. Paling sore, di kantin, atau saling sapa di lorong sebelum masuk kelas. Tapi dari semua orang di ruangan itu, <span style="color: #c45a6a; background: white; padding: 4px 10px; border-radius: 40px; font-weight: 700;">aku selalu tahu posisi kamu tanpa perlu nyari.</span><br><br><span style="color: #a5485a; font-size: 18px;">Itu bukan kebetulan, itu pilihan aku.</span></p>
+            </div>
+
+            <!-- SPECIAL DATE -->
+            <div class="date-badge">💞 23.10.2025 💞</div>
+
+            <!-- PESAN SPESIAL -->
+            <div class="special-message">
+                <div class="message-date">🗓️ 23 OKTOBER 2025</div>
+                <div class="message-text">
+                    <p style="margin-bottom: 24px;"><span>aku inget hari kita buat komitmen buat hubungan ini pas tanggal 23 oktober 2025</span> dan semenjak hari itu sampe sekarang <strong>perasaan aku ga pernah berubah sedikit pun</strong>.</p>
+                    <p style="margin-bottom: 24px;">Dan kenapa aku kasih lagu <span style="background: #ffb6c1; color: white; padding: 4px 16px; border-radius: 40px;">BEST PART</span> di web ini?</p>
+                    <div class="message-quote">"biar kamu tau kalo hidup aku sebuah film, <br>kamu bagian terbaiknya. 🎬"</div>
+                    <p style="margin-bottom: 24px; margin-top: 24px;">dan jika film itu selesai, <strong>aku rela buat nonton ulang film itu</strong> cuma buat nikmatin bagian terbaiknya lagi — berapa kali pun itu.</p>
+                    <p style="font-size: 22px; font-weight: 700; color: #c45a6a; margin: 32px 0 24px;">selamat hari valentine sayangg!!! 💗</p>
+                    <p style="font-size: 20px; margin-bottom: 16px;"><strong>aku sayang sama kamu</strong> bukan di hari valentin aja — <span style="background: #ffe0e8; padding: 4px 12px; border-radius: 40px;">tapi selamanya.</span></p>
+                    <div style="font-size: 22px; font-weight: 700; color: #882d4e; margin-top: 32px; line-height: 1.5;">i love you in every universe, <br>and i love you in every single life. 🌌✨</div>
+                </div>
+                <div class="message-signature">— dari aku, untuk kamu, di setiap kehidupan.</div>
+            </div>
+
+            <!-- JANJI -->
+            <div class="promise-box" onclick="handlePromiseClick(event)">
+                <div class="promise-emoji">🤝💗</div>
+                <div class="promise-text">SEBELUM 17 JUNI, KITA UDAH KETEMU!</div>
+                <div style="color: #a75d6e; margin-top: 8px; font-weight: 600;">Bukan cuma janji — ini aku tulis di sini, kamu pegang erat-erat yaa!</div>
+                <div class="promise-date">📆 TARGET KETEMU: H-7 LEBARAN — 20 MARET 2026</div>
+                <div id="promiseReveal" class="reveal-gift">
+                    <div class="gift-content">
+                        <div style="display: flex; gap: 20px; align-items: flex-start;">
+                            <span style="font-size: 36px;">💌</span>
+                            <div><strong style="color: #c45a6a; font-size: 18px;">surat yang ditulis setelah pertama kali sadar kalau aku suka kamu</strong><p style="margin-top: 14px; color: #6a4a54;">Kertasnya udah agak lusuh, lipetannya di dompet. <br><br><span style="color: #882d4e; font-weight: 700; background: #ffe0e8; padding: 4px 12px; border-radius: 40px;">Pas ketemu nanti, aku bacain pelan-pelan. Janji! 🥹</span></p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COUNTDOWN -->
+            <div class="countdown-wrapper">
+                <div class="countdown-label"><span>⏳ MENUJU 20 MARET — HARI KITA KETEMU! 🥳</span><span id="countdownDisplay" style="background: #ffb6c1; color: white; padding: 4px 12px; border-radius: 40px;">— hari</span></div>
+                <div class="bar"><div id="progressBar" class="bar-fill" style="width: 0%;"></div></div>
+                <p style="text-align: right; margin-top: 12px; color: #b86b77; font-weight: 600;">semakin dekat ke kamu! 💞</p>
+            </div>
+
+            <!-- TOMBOL -->
+            <button class="btn-gift" onclick="revealValentineGift(event)"><span>💝</span> SESUATU YANG DARI LAMA AKU SIMPAN <span>✨</span></button>
+
+            <!-- SURPRISE GIFT -->
+            <div id="valentineGift">
+                <div class="gift-card">
+                    <div style="font-size: 48px; margin-bottom: 20px; animation: bounce 2s infinite;">💌</div>
+                    <h3>buat cewek yang dari 2024 aku perhatiin 🤭</h3>
+                    <p style="color: #6a4a54; line-height: 1.9; margin-bottom: 24px; font-size: 17px;">
+                        <span style="color: #c45a6a; font-size: 22px; font-weight: 700;">Selamat hari Valentine, sayanggg! 💖</span><br><br>
+                        <strong>Aku nggak bisa kasih photobooth, jajanan Blok M, cafe favorit kamu, atau museum di Bogor — hari ini.</strong> 😔<br><br>
+                        Tapi aku janji: <span style="color: #d45c6b; background: #ffe9f0; padding: 4px 16px; border-radius: 40px; font-weight: 700;">satu per satu, kita datengin! GA PAKE KATA "NANTI" LAGI!</span><br><br>
+                        Ini bukan soal tempatnya. Ini soal <strong>kamu yang pengen aku temenin di setiap tempat itu.</strong> 🥺💘<br><br>
+                        <span style="font-size: 20px;">I love you more than "best part" bisa jelasin.</span>
+                    </p>
+                    <div style="margin-top: 28px; color: #b86b77; font-size: 14px; text-align: right; border-top: 2px dashed #ffb6c1; padding-top: 20px;">— dari orang yang selalu nyari kamu di antara bangku kuliah. 🤍</div>
+                </div>
+            </div>
+
+            <div class="footer">💘 dari aku, buat kamu — 23.10.25, 4 tempat, lagu best part, dan valentine yang GA AKAN AKU LUPAIN! 💘</div>
+        </div>
+    </div>
+
+    <script>
+        // ========== AUDIO PLAYER - YOUTUBE FALLBACK ==========
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playButton');
+        const volumeBtn = document.querySelector('.volume-btn');
+        let isPlaying = false;
+        let isMuted = false;
+
+        document.getElementById('songTitle').innerText = 'Best Part - Daniel Caesar ft. H.E.R.';
+
+        // FUNCTION TO PLAY YOUTUBE AUDIO (MOST RELIABLE)
+        function playBestPart() {
+            // Open YouTube in new tab - most reliable!
+            window.open('https://music.youtube.com/watch?v=nsPZzsrGJ4A', '_blank');
+            playBtn.innerHTML = '▶';
+            isPlaying = false;
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '▶';
+            } else {
+                // Try to play audio, if fail - open YouTube
+                audio.play().catch(e => {
+                    playBestPart();
+                });
+                playBtn.innerHTML = '⏸';
+            }
+            isPlaying = !isPlaying;
+            createHeartRain(5);
+        }
+
+        function toggleMute() {
+            audio.muted = !audio.muted;
+            volumeBtn.innerHTML = audio.muted ? '🔇' : '🔈';
+            isMuted = audio.muted;
+        }
+
+        // ========== HEART RAIN ==========
+        function createHeartRain(count = 8) {
+            const container = document.querySelector('.heart-rain');
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-drop');
+                heart.innerHTML = ['💗', '💖', '💘', '💞', '💕', '❤️'][Math.floor(Math.random() * 6)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 7000);
+            }
+        }
+
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = ['💗', '💖', '💘', '💞', '💕'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heart.style.fontSize = Math.random() * 20 + 16 + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.classList.add('ripple-effect');
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 900);
+        }
+
+        function createRippleFromElement(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            createRipple(x, y);
+            createHeartRain(3);
+        }
+
+        function handlePromiseClick(event) {
+            createRipple(event.clientX, event.clientY);
+            document.getElementById('promiseReveal').classList.toggle('show');
+            createHeartRain(4);
+        }
+
+        function revealValentineGift(event) {
+            createRipple(event.clientX, event.clientY);
+            const gift = document.getElementById('valentineGift');
+            gift.classList.toggle('show');
+            createHeartRain(12);
+            if (gift.classList.contains('show')) {
+                setTimeout(() => gift.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+            }
+        }
+
+        function updateCountdown() {
+            const target = new Date('2026-03-20T00:00:00');
+            const today = new Date();
+            const diff = target - today;
+            if (diff > 0) {
+                const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('countdownDisplay').innerText = days + ' HARI LAGI!';
+                const total = 48;
+                const elapsed = total - days;
+                let percent = (elapsed / total) * 100;
+                percent = Math.min(100, Math.max(0, percent));
+                document.getElementById('progressBar').style.width = percent + '%';
+            } else {
+                document.getElementById('countdownDisplay').innerText = 'HARI INI! 🥳';
+                document.getElementById('progressBar').style.width = '100%';
+            }
+        }
+
+        window.onload = function() {
+            createFloatingHearts();
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+            setInterval(() => createHeartRain(5), 10000);
+            audio.volume = 0.5;
+        };
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.play-btn') && !e.target.closest('.volume-btn') && !e.target.closest('.btn-gift') && !e.target.closest('.place-item') && !e.target.closest('.promise-box')) {
+                createRipple(e.clientX, e.clientY);
+            }
+        });
+    </script>
+</body>
+</html>
